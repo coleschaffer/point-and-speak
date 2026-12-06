@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+.point-and-speak-queue.jsonl
+node_modules/
+dist/

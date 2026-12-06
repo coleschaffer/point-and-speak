@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Point &amp; Speak</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div class="brand">
+        <img src="icons/icon-48.png" width="22" height="22" alt="" class="logo" />
+        <div>
+          <div class="title">Point &amp; Speak</div>
+          <div class="sub">100% local voice + DOM feedback</div>
+        </div>
+      </div>
+      <div class="status-pill" id="bridge-status">
+        <span class="dot" id="bridge-dot"></span>
+        <span id="bridge-label">Checking…</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <div>
+          <div class="label">Enable on this site</div>
+          <div class="hint" id="origin-label">localhost</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="site-toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <button type="button" id="inject-btn" class="ghost-btn hidden">
+        Inject pill on this tab now
+      </button>
+    </section>
+
+    <section class="card">
+      <label class="field">
+        <span class="label">Local Bridge URL</span>
+        <input type="url" id="bridge-url" placeholder="http://127.0.0.1:4747" />
+      </label>
+
+      <div class="row">
+        <div>
+          <div class="label">Auto-send on pause</div>
+          <div class="hint">Sends automatically when you stop talking</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autosend-toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <label class="field">
+        <div class="row-compact">
+          <span class="label">Pause delay</span>
+          <span class="mono" id="delay-value">1.9s</span>
+        </div>
+        <input type="range" id="delay-range" min="800" max="4000" step="100" value="1900" />
+      </label>
+
+      <label class="field">
+        <span class="label">Speech language</span>
+        <select id="lang-select">
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+          <option value="en-AU">English (AU)</option>
+          <option value="es-ES">Spanish</option>
+          <option value="fr-FR">French</option>
+          <option value="de-DE">German</option>
+          <option value="ja-JP">Japanese</option>
+        </select>
+      </label>
+      <div class="row">
+        <div>
+          <div class="label">Pause mic on tab switch</div>
+          <div class="hint">Off by default so you can talk across tabs</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="pause-hidden-toggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Toggle mic: <kbd>⌥ Space</kbd></span>
+      <span>100% local · Zero telemetry</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

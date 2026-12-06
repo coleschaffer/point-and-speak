@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulseboard — Product Telemetry Demo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+            <path d="M4 13h4l2.5-6 3.5 11 2.5-5H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span>Pulseboard</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" type="button">Overview</button>
+        <button class="nav-item" type="button">Funnels</button>
+        <button class="nav-item" type="button">Retention</button>
+        <button class="nav-item" type="button">Experiments</button>
+        <button class="nav-item" type="button">Alerts</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Live Voice Demo</div>
+        <p>Press <kbd>⌥ Space</kbd>, click any card or highlight text, and speak an edit to your AI coding agent.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar" id="dashboard-header">
+        <div>
+          <h1 id="page-title">Product Overview</h1>
+          <p class="subtitle">Real-time activation, revenue velocity, and conversion telemetry</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="segmented" role="tablist" aria-label="Time Range">
+            <button class="seg-btn" data-range="7d" type="button">7d</button>
+            <button class="seg-btn active" data-range="30d" type="button">30d</button>
+            <button class="seg-btn" data-range="90d" type="button">90d</button>
+          </div>
+          <button class="primary-cta" id="primary-cta" type="button">Create Report</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" aria-label="Key Metrics">
+        <article class="card kpi-card" data-testid="kpi-mrr">
+          <div class="kpi-label">Net New MRR</div>
+          <div class="kpi-value" id="val-mrr">$48,920</div>
+          <div class="kpi-delta positive" id="delta-mrr">+18.4% vs prior period</div>
+        </article>
+        <article class="card kpi-card" data-testid="kpi-activation">
+          <div class="kpi-label">Activation Rate</div>
+          <div class="kpi-value" id="val-activation">64.2%</div>
+          <div class="kpi-delta positive" id="delta-activation">+4.1 pts</div>
+        </article>
+        <article class="card kpi-card" data-testid="kpi-latency">
+          <div class="kpi-label">Median P95 API</div>
+          <div class="kpi-value" id="val-latency">112ms</div>
+          <div class="kpi-delta positive" id="delta-latency">-21ms faster</div>
+        </article>
+        <article class="card kpi-card" data-testid="kpi-churn">
+          <div class="kpi-label">Logo Churn</div>
+          <div class="kpi-value" id="val-churn">1.4%</div>
+          <div class="kpi-delta neutral" id="delta-churn">Stable</div>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Analytics Charts">
+        <article class="card chart-card" id="revenue-chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Revenue Velocity</h2>
+              <p class="card-sub">Daily recurring expansion across self-serve workspaces</p>
+            </div>
+            <span class="badge">Live stream</span>
+          </div>
+          <svg class="line-chart" viewBox="0 0 600 180" preserveAspectRatio="none" aria-label="Revenue Velocity Chart">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,145 C65,138 110,122 175,108 C240,94 300,104 360,72 C425,38 505,46 600,20 L600,180 L0,180 Z" fill="url(#areaGrad)"/>
+            <path d="M0,145 C65,138 110,122 175,108 C240,94 300,104 360,72 C425,38 505,46 600,20" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+          </svg>
+        </article>
+
+        <article class="card chart-card" id="funnel-chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Onboarding Funnel</h2>
+              <p class="card-sub">Drop-off from signup to first deployed project</p>
+            </div>
+            <span class="badge muted">4 steps</span>
+          </div>
+          <div class="funnel-bars">
+            <div class="funnel-row">
+              <span>Account Created</span>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+              <strong>100%</strong>
+            </div>
+            <div class="funnel-row">
+              <span>SDK Installed</span>
+              <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+              <strong>78%</strong>
+            </div>
+            <div class="funnel-row">
+              <span>First Event Sent</span>
+              <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
+              <strong>64%</strong>
+            </div>
+            <div class="funnel-row">
+              <span>Team Member Invited</span>
+              <div class="bar-track"><div class="bar-fill" style="width:41%"></div></div>
+              <strong>41%</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card table-card" aria-label="Recent Workspaces">
+        <div class="card-head">
+          <div>
+            <h2>Fastest-Growing Workspaces</h2>
+            <p class="card-sub">Click any row or highlight a label while speaking to edit</p>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Workspace</th>
+              <th>Plan</th>
+              <th>Monthly Events</th>
+              <th>Growth</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Northstar Labs</td>
+              <td>Pro</td>
+              <td>4.8M</td>
+              <td class="positive">+42%</td>
+              <td><span class="status-tag">Healthy</span></td>
+            </tr>
+            <tr>
+              <td>Kestrel Cloud</td>
+              <td>Scale</td>
+              <td>11.2M</td>
+              <td class="positive">+31%</td>
+              <td><span class="status-tag">Healthy</span></td>
+            </tr>
+            <tr>
+              <td>Veridian AI</td>
+              <td>Pro</td>
+              <td>2.9M</td>
+              <td class="positive">+27%</td>
+              <td><span class="status-tag">Healthy</span></td>
+            </tr>
+            <tr>
+              <td>Harbor Metrics</td>
+              <td>Starter</td>
+              <td>890k</td>
+              <td class="neutral">+9%</td>
+              <td><span class="status-tag warn">Onboarding</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+  <script src="./live-voice.js"></script>
+</body>
+</html>
