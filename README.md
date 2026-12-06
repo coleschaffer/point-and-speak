@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="./extension/icons/icon-128.png" width="52" height="52" alt="Point & Speak logo" />
+</p>
+
 # Point & Speak
 
 **Point, highlight text, and talk at your live UI to edit it in real time with any AI coding agent.**
